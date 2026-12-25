@@ -2,7 +2,7 @@ import sys,json,glob,os,subprocess,numpy as np,pyvista as pv
 pv.OFF_SCREEN=True
 name=sys.argv[1]; case=f"runs/{name}"; meta=json.load(open(f"{case}/meta.json")); s=meta["s"]; g=meta["geom"]
 p_inf=meta["p0"]; T_inf=meta["T0"]; U_inf=meta["U0"]; Ru=8314.462; W={"H2":2.016,"O2":31.998,"H2O":18.015,"N2":28.014}
-os.chdir(case)
+OUT=os.path.abspath('out'); os.chdir(case)
 subprocess.run("source ${FOAM_BASHRC:-/usr/share/openfoam/etc/bashrc} > /dev/null 2>&1; rm -rf VTK; foamToVTK -latestTime -fields '(p T U H2 O2 H2O N2)' >/dev/null 2>&1",shell=True,executable="/bin/bash")
 vd=sorted(glob.glob("VTK/*/"))[-1]
 m=pv.read(vd+"internal.vtu"); thick=0.01*s
@@ -43,7 +43,7 @@ res["p0_rec"]=res["entry"]["p0"]/(p_inf*(1+0.2*meta["M0"]**2)**3.5)
 res["capture_ratio"]=res["entry"]["mdot"]/(p_inf/(287*T_inf)*U_inf*g["yL"]*s)
 xe=float(m.bounds[1]); 
 res["stations"]=[station(x) for x in np.linspace(xL+0.1*s,xe-0.01*s,6)]
-json.dump(res,open(f"out/{name}.json","w"),indent=1,default=float)
+json.dump(res,open(f"{OUT}/{name}.json","w"),indent=1,default=float)
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt, matplotlib.tri as mtri
 c=m.cell_centers().points; Y,R,T,p,rho,U=fields(m.cell_data); Mn=np.linalg.norm(U,axis=1)/np.sqrt(1.4*R*T)
 x=c[:,0]/s; y=c[:,1]/s; tri=mtri.Triangulation(x,y)
@@ -52,5 +52,5 @@ fl=[("Mach",Mn,"turbo"),("Temperature [K]",T,"inferno"),("H2 mass fraction",Y["H
 fig,ax=plt.subplots(len(fl),1,figsize=(11,2.1*len(fl)),dpi=110)
 for a_,(t_,v,cm) in zip(ax,fl):
     h=a_.tricontourf(tri,v,40,cmap=cm); plt.colorbar(h,ax=a_,pad=0.01); a_.set_title(t_,fontsize=9,loc="left"); a_.set_aspect("equal"); a_.set_ylabel("y/s [m]",fontsize=7); a_.tick_params(labelsize=7)
-ax[-1].set_xlabel("x / s  [m, scaled to full size]",fontsize=8); plt.tight_layout(); plt.savefig(f"out/{name}_contours.png"); plt.close()
+ax[-1].set_xlabel("x / s  [m, scaled to full size]",fontsize=8); plt.tight_layout(); plt.savefig(f"{OUT}/{name}_contours.png"); plt.close()
 print(json.dumps(res,indent=1,default=float)[:2500])

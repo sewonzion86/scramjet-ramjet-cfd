@@ -1,7 +1,8 @@
 # Hydrogen scramjet and ramjet engines in two dimensions
 
 [![tests](https://github.com/sewonzion86/scramjet-ramjet-cfd/actions/workflows/tests.yml/badge.svg)](https://github.com/sewonzion86/scramjet-ramjet-cfd/actions/workflows/tests.yml)
-[![OpenFOAM v1912](https://github.com/sewonzion86/scramjet-ramjet-cfd/actions/workflows/openfoam.yml/badge.svg)](https://github.com/sewonzion86/scramjet-ramjet-cfd/actions/workflows/openfoam.yml)
+[![strut engine](https://github.com/sewonzion86/scramjet-ramjet-cfd/actions/workflows/strut-engine.yml/badge.svg)](https://github.com/sewonzion86/scramjet-ramjet-cfd/actions/workflows/strut-engine.yml)
+[![three-ramp engine](https://github.com/sewonzion86/scramjet-ramjet-cfd/actions/workflows/three-ramp-engine.yml/badge.svg)](https://github.com/sewonzion86/scramjet-ramjet-cfd/actions/workflows/three-ramp-engine.yml)
 
 In an engine at Mach 5, hydrogen has less than a millisecond to mix with the air and burn. I calculated the flow through complete engines, from the first ramp to the nozzle, and changed one thing at a time: the size of the engine, and the way the fuel enters.
 

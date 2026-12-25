@@ -1,0 +1,42 @@
+name: strut engine
+on:
+  push:
+    paths: ["strut_engine/**", "run/strut_engine.sh", "run/two_stages.sh", "scripts/compare.py", ".github/workflows/strut-engine.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  NP: 4
+  OMPI_MCA_rmaps_base_oversubscribe: "1"
+  FOAM: sudo apt-get update -qq && sudo apt-get install -y -qq openfoam libgl1 libxrender1 > /dev/null
+jobs:
+  strut_engine:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [scram_full, scram_quarter, ram4_full, ram4_quarter, ram2_full, ram2_quarter]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install OpenFOAM v1912 from the Ubuntu archive
+        run: |
+          eval "$FOAM"
+          pip install -q -r requirements.txt
+      - name: Run ${{ matrix.engine }}
+        run: |
+          time ./run/strut_engine.sh ${{ matrix.engine }} || { tail -n 40 strut_engine/runs/${{ matrix.engine }}/log.*; exit 1; }
+      - name: Compare with the report
+        run: |
+          python scripts/compare.py strut_engine/out/${{ matrix.engine }}.json | tee -a "$GITHUB_STEP_SUMMARY"
+          exit ${PIPESTATUS[0]}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.engine }}
+          path: |
+            strut_engine/out/*
+            strut_engine/runs/*/log.*
