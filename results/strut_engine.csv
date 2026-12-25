@@ -1,0 +1,7 @@
+case,cells,net_force_N_per_m,isp_s,combustion_efficiency,capture_ratio,pressure_recovery,mach_entry,mach_exit,temperature_exit_K,spill_ratio,mass_imbalance
+scram_full,9510,-805,-704,0.54,0.80,0.49,2.81,2.78,765,0.27,0.03
+scram_quarter,9510,-2566,-2242,0,0.71,0.53,3.07,3.31,380,0.26,0.03
+ram4_full,9023,-14970,-13083,,0.78,0.72,2.94,2.00,634,0.18,0.22
+ram4_quarter,9023,-12260,-10714,0,0.78,0.71,2.92,2.05,495,0.18,0.12
+ram2_full,12735,-2660,-2325,,0.88,0.86,1.17,1.64,547,0.14,0.32
+ram2_quarter,12735,-2375,-2076,0,0.85,0.88,1.56,1.64,264,0.14,0.15

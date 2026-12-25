@@ -1,0 +1,21 @@
+FoamFile
+{
+ version 2.0;
+ format ascii;
+ class dictionary;
+ 
+ object reactions;
+}
+elements 3 ( O H N );
+species 4 ( H2 O2 H2O N2 );
+reactions
+{
+ r0
+ {
+  type irreversibleArrheniusReaction;
+  reaction "2H2^1 + O2^1 = 2H2O";
+  A 4.530000e+09;
+  beta 0;
+  Ta 10360.0;
+ }
+}

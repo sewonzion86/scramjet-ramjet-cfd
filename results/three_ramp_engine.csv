@@ -1,0 +1,10 @@
+quantity,full,dual
+cells,40942,40998
+combustion_efficiency_combustor_exit,0.40,0.50
+combustion_efficiency_nozzle_exit,0.33,0.48
+equivalence_ratio,0.27,0.29
+mach_combustor_exit,1.94,1.79
+pressure_ratio_combustor_exit,20.7,24.3
+temperature_nozzle_exit_K,766,878
+mach_nozzle_exit,2.73,2.58
+stream_thrust_ratio,1.067,1.098

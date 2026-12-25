@@ -1,0 +1,3 @@
+FoamFile{version 2.0;format ascii;class dictionary;object combustionProperties;}
+combustionModel PaSR;
+PaSRCoeffs { Cmix 1.0; turbulentReaction yes; }

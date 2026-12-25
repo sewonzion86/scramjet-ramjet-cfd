@@ -1,0 +1,6 @@
+numpy
+scipy
+matplotlib
+pyvista
+cantera==3.2.0
+pytest

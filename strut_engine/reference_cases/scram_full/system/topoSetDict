@@ -1,0 +1,2 @@
+FoamFile{version 2.0;format ascii;class dictionary;object topoSetDict;}
+actions ( { name pilot; type cellSet; action new; source boxToCell; sourceInfo { box (1.2868716056147025 0.24450341454477947 -1) (1.3168716056147025 0.2645034145447795 1); } } );

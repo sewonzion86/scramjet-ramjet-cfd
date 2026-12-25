@@ -1,0 +1,194 @@
+FoamFile{version 2.0;format ascii;class dictionary;object reactions;}
+elements 4(O H Ar N);
+species 10(H2 H O O2 OH H2O HO2 H2O2 AR N2);
+reactions
+{
+    r0
+    {
+        reaction "2O = O2";
+        type reversiblethirdBodyArrheniusReaction;
+        A 1.20000000e+11; beta -1.000000; Ta 0.000000;
+        coeffs 10((H2 2.4)(H 1)(O 1)(O2 1)(OH 1)(H2O 15.4)(HO2 1)(H2O2 1)(AR 0.83)(N2 1));
+    }
+    r1
+    {
+        reaction "H + O = OH";
+        type reversiblethirdBodyArrheniusReaction;
+        A 5.00000000e+11; beta -1.000000; Ta 0.000000;
+        coeffs 10((H2 2)(H 1)(O 1)(O2 1)(OH 1)(H2O 6)(HO2 1)(H2O2 1)(AR 0.7)(N2 1));
+    }
+    r2
+    {
+        reaction "H2 + O = H + OH";
+        type reversibleArrheniusReaction;
+        A 3.87000000e+01; beta 2.700000; Ta 3150.154280;
+    }
+    r3
+    {
+        reaction "HO2 + O = O2 + OH";
+        type reversibleArrheniusReaction;
+        A 2.00000000e+10; beta 0.000000; Ta 0.000000;
+    }
+    r4
+    {
+        reaction "H2O2 + O = HO2 + OH";
+        type reversibleArrheniusReaction;
+        A 9.63000000e+03; beta 2.000000; Ta 2012.878134;
+    }
+    r5
+    {
+        reaction "H + O2 = HO2";
+        type reversiblethirdBodyArrheniusReaction;
+        A 2.80000000e+12; beta -0.860000; Ta 0.000000;
+        coeffs 10((H2 1)(H 1)(O 1)(O2 0)(OH 1)(H2O 0)(HO2 1)(H2O2 1)(AR 0)(N2 0));
+    }
+    r6
+    {
+        reaction "H + O2 = HO2";
+        type reversiblethirdBodyArrheniusReaction;
+        A 2.08000000e+13; beta -1.240000; Ta 0.000000;
+        coeffs 10((H2 0)(H 0)(O 0)(O2 1)(OH 0)(H2O 0)(HO2 0)(H2O2 0)(AR 0)(N2 0));
+    }
+    r7
+    {
+        reaction "H + O2 = HO2";
+        type reversiblethirdBodyArrheniusReaction;
+        A 1.12600000e+13; beta -0.760000; Ta 0.000000;
+        coeffs 10((H2 0)(H 0)(O 0)(O2 0)(OH 0)(H2O 1)(HO2 0)(H2O2 0)(AR 0)(N2 0));
+    }
+    r8
+    {
+        reaction "H + O2 = HO2";
+        type reversiblethirdBodyArrheniusReaction;
+        A 2.60000000e+13; beta -1.240000; Ta 0.000000;
+        coeffs 10((H2 0)(H 0)(O 0)(O2 0)(OH 0)(H2O 0)(HO2 0)(H2O2 0)(AR 0)(N2 1));
+    }
+    r9
+    {
+        reaction "H + O2 = HO2";
+        type reversiblethirdBodyArrheniusReaction;
+        A 7.00000000e+11; beta -0.800000; Ta 0.000000;
+        coeffs 10((H2 0)(H 0)(O 0)(O2 0)(OH 0)(H2O 0)(HO2 0)(H2O2 0)(AR 1)(N2 0));
+    }
+    r10
+    {
+        reaction "H + O2 = O + OH";
+        type reversibleArrheniusReaction;
+        A 2.65000000e+13; beta -0.670700; Ta 8575.364071;
+    }
+    r11
+    {
+        reaction "2H = H2";
+        type reversiblethirdBodyArrheniusReaction;
+        A 1.00000000e+12; beta -1.000000; Ta 0.000000;
+        coeffs 10((H2 0)(H 1)(O 1)(O2 1)(OH 1)(H2O 0)(HO2 1)(H2O2 1)(AR 0.63)(N2 1));
+    }
+    r12
+    {
+        reaction "2H = H2";
+        type reversiblethirdBodyArrheniusReaction;
+        A 9.00000000e+10; beta -0.600000; Ta 0.000000;
+        coeffs 10((H2 1)(H 0)(O 0)(O2 0)(OH 0)(H2O 0)(HO2 0)(H2O2 0)(AR 0)(N2 0));
+    }
+    r13
+    {
+        reaction "2H = H2";
+        type reversiblethirdBodyArrheniusReaction;
+        A 6.00000000e+13; beta -1.250000; Ta 0.000000;
+        coeffs 10((H2 0)(H 0)(O 0)(O2 0)(OH 0)(H2O 1)(HO2 0)(H2O2 0)(AR 0)(N2 0));
+    }
+    r14
+    {
+        reaction "H + OH = H2O";
+        type reversiblethirdBodyArrheniusReaction;
+        A 2.20000000e+16; beta -2.000000; Ta 0.000000;
+        coeffs 10((H2 0.73)(H 1)(O 1)(O2 1)(OH 1)(H2O 3.65)(HO2 1)(H2O2 1)(AR 0.38)(N2 1));
+    }
+    r15
+    {
+        reaction "H + HO2 = H2O + O";
+        type reversibleArrheniusReaction;
+        A 3.97000000e+09; beta 0.000000; Ta 337.660307;
+    }
+    r16
+    {
+        reaction "H + HO2 = H2 + O2";
+        type reversibleArrheniusReaction;
+        A 4.48000000e+10; beta 0.000000; Ta 537.438462;
+    }
+    r17
+    {
+        reaction "H + HO2 = 2OH";
+        type reversibleArrheniusReaction;
+        A 8.40000000e+10; beta 0.000000; Ta 319.544404;
+    }
+    r18
+    {
+        reaction "H + H2O2 = H2 + HO2";
+        type reversibleArrheniusReaction;
+        A 1.21000000e+04; beta 2.000000; Ta 2616.741574;
+    }
+    r19
+    {
+        reaction "H + H2O2 = H2O + OH";
+        type reversibleArrheniusReaction;
+        A 1.00000000e+10; beta 0.000000; Ta 1811.590321;
+    }
+    r20
+    {
+        reaction "H2 + OH = H + H2O";
+        type reversibleArrheniusReaction;
+        A 2.16000000e+05; beta 1.510000; Ta 1726.043000;
+    }
+    r21
+    {
+        reaction "2OH = H2O2";
+        type reversibleArrheniusTroeFallOffReaction;
+        k0 { A 2.30000000e+12; beta -0.900000; Ta -855.473207; }
+        kInf { A 7.40000000e+10; beta -0.370000; Ta 0.000000; }
+        F { alpha 0.7346; Tsss 94; Ts 1756; Tss 5182; }
+        thirdBodyEfficiencies { coeffs 10((H2 2)(H 1)(O 1)(O2 1)(OH 1)(H2O 6)(HO2 1)(H2O2 1)(AR 0.7)(N2 1)); }
+    }
+    r22
+    {
+        reaction "2OH = H2O + O";
+        type reversibleArrheniusReaction;
+        A 3.57000000e+01; beta 2.400000; Ta -1061.793216;
+    }
+    r23
+    {
+        reaction "HO2 + OH = H2O + O2";
+        type reversibleArrheniusReaction;
+        A 1.45000000e+10; beta 0.000000; Ta -251.609767;
+    }
+    r24
+    {
+        reaction "H2O2 + OH = H2O + HO2";
+        type reversibleArrheniusReaction;
+        A 2.00000000e+09; beta 0.000000; Ta 214.874741;
+    }
+    r25
+    {
+        reaction "H2O2 + OH = H2O + HO2";
+        type reversibleArrheniusReaction;
+        A 1.70000000e+15; beta 0.000000; Ta 14799.686480;
+    }
+    r26
+    {
+        reaction "2HO2 = H2O2 + O2";
+        type reversibleArrheniusReaction;
+        A 1.30000000e+08; beta 0.000000; Ta -820.247840;
+    }
+    r27
+    {
+        reaction "2HO2 = H2O2 + O2";
+        type reversibleArrheniusReaction;
+        A 4.20000000e+11; beta 0.000000; Ta 6038.634402;
+    }
+    r28
+    {
+        reaction "HO2 + OH = H2O + O2";
+        type reversibleArrheniusReaction;
+        A 5.00000000e+12; beta 0.000000; Ta 8720.794516;
+    }
+}
