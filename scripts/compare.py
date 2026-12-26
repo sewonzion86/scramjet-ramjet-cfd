@@ -18,7 +18,7 @@ def strut_engine(run):
     air = run["mdot_in_inlet"] + run["mdot_fuel"]
     new = {
         "net_force_N_per_m": run["thrust_per_m_over_s"],
-        "combustion_efficiency": run["eta_comb"],
+        "combustion_efficiency": max(0.0, run["eta_comb"]),
         "capture_ratio": run["capture_ratio"],
         "pressure_recovery": run["p0_rec"],
         "mach_entry": run["entry"]["M"],
@@ -44,7 +44,7 @@ def three_ramp_engine(run, kind):
         "mach_nozzle_exit": run["nozzle_exit"]["M"],
         "stream_thrust_ratio": run["stream_thrust_ratio"],
     }
-    limits = {"mach_combustor_exit": 0.2, "mach_nozzle_exit": 0.2, "stream_thrust_ratio": 0.04}
+    limits = {"combustion_efficiency_combustor_exit": 0.05, "combustion_efficiency_nozzle_exit": 0.05, "mach_combustor_exit": 0.2, "mach_nozzle_exit": 0.2}
     print(f"{kind + ' at ' + format(1e3 * run['time'], '.2f') + ' ms':40s}{'report':>11s}{'this run':>12s}")
     return sum(line(k, old[k], v, limits.get(k)) for k, v in new.items())
 

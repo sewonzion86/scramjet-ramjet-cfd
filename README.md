@@ -33,6 +33,8 @@ The reason is time. A hot zone of 1600 K lights the fuel. In the large engine th
 
 The two ramjets behave the same way: they burn at full size and go out at quarter size. Their flow had not settled when the runs ended, so I give no efficiency for them.
 
+All six strut engines also run on GitHub, and their values come back as in the report. The full-size scramjet takes 6 minutes.
+
 A negative net force means drag. At this low fuel flow, the heat does not make up for the losses in the ramps and the duct. None of these engines would push an aircraft.
 
 ## One fuel slot or two?
@@ -47,10 +49,12 @@ The second engine uses the inlet from my [three-ramp inlet study](https://github
 |---|---:|---:|
 | Hydrogen burnt at the end of the combustor | 40% | 50% |
 | Hydrogen burnt at the end of the nozzle | 33% | 48% |
-| Mach number at the end of the combustor | 1.94 | 1.79 |
-| Momentum and pressure force of the stream, nozzle exit against capture | 1.07 | 1.10 |
+| Mach number at the end of the combustor | 1.87 | 1.79 |
+| Momentum and pressure force of the stream, nozzle exit against capture | 1.11 | 1.10 |
 
-Two slots look better, but there is only one run of each. The captured air differs by 3% between the runs, and the efficiency should not fall along the nozzle as it does with one slot. Both show how much these averages scatter.
+Two slots burn more of the fuel, but the extra heat does not turn into thrust. The report says otherwise: it gives 1.07 for one slot. That run had been stopped and resumed twice. When a GitHub server calculated it again in one go, the difference in thrust was gone, and only the better burning remained. The table shows the new runs.
+
+There is one run of each engine, and the efficiency should not fall along the nozzle as it does with one slot. Both show how much these averages scatter.
 
 ## A shock-tunnel engine as a check
 
