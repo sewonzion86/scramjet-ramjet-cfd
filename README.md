@@ -6,6 +6,8 @@
 
 In an engine at Mach 5, hydrogen has less than a millisecond to mix with the air and burn. I calculated the flow through complete engines, from the first ramp to the nozzle, and changed one thing at a time: the size of the engine, and the way the fuel enters.
 
+**[Read the full report (PDF)](reports/scramjet-ramjet-report.pdf)**
+
 ![Mach number in the engine with three ramps](images/mach_three_ramp_engine.jpg)
 
 *Mach number in the engine with three ramps, 2.3 m long. Air enters from the left at Mach 5. Hydrogen enters through the floor at 1.6 m.*
@@ -33,7 +35,7 @@ The reason is time. A hot zone of 1600 K lights the fuel. In the large engine th
 
 The two ramjets behave the same way: they burn at full size and go out at quarter size. Their flow had not settled when the runs ended, so I give no efficiency for them.
 
-All six strut engines also run on GitHub, and their values come back as in the report. The full-size scramjet takes 6 minutes.
+All six strut engines also run on GitHub, and their values come back the same. The full-size scramjet takes 6 minutes.
 
 A negative net force means drag. At this low fuel flow, the heat does not make up for the losses in the ramps and the duct. None of these engines would push an aircraft.
 
@@ -52,7 +54,7 @@ The second engine uses the inlet from my [three-ramp inlet study](https://github
 | Mach number at the end of the combustor | 1.87 | 1.79 |
 | Momentum and pressure force of the stream, nozzle exit against capture | 1.11 | 1.10 |
 
-Two slots burn more of the fuel, but the extra heat does not turn into thrust. The report says otherwise: it gives 1.07 for one slot. That run had been stopped and resumed twice. When a GitHub server calculated it again in one go, the difference in thrust was gone, and only the better burning remained. The table shows the new runs.
+Two slots burn more of the fuel, but the extra heat does not turn into thrust. My first run said otherwise: it gave 1.07 for one slot. That run had been stopped and resumed twice. When a GitHub server calculated it again in one go, the difference in thrust was gone, and only the better burning remained. The table shows the new runs.
 
 There is one run of each engine, and the efficiency should not fall along the nozzle as it does with one slot. Both show how much these averages scatter.
 
@@ -77,13 +79,14 @@ The other engines are `scram_quarter`, `ram4_full`, `ram4_quarter`, `ram2_full` 
 
 | Path | Content |
 |---|---|
+| `reports/scramjet-ramjet-report.pdf` | Full report, 28 pages, with all contour plots |
 | `strut_engine/` | Scramjet and ramjets with a strut injector: shape, mesh, case files, evaluation |
 | `three_ramp_engine/` | Engine behind the three-ramp inlet, with one or two fuel slots, and its plume |
 | `shock_tunnel/` | Slice of the shock-tunnel engine |
 | `run/` | One script for each engine, from the mesh to the results |
 | `cad/` | Flow domains as STEP files in millimetres, for SolidWorks or Fluent |
-| `scripts/` | Ignition times, comparison with the report, charts, STEP export |
-| `results/` | Values of the report |
+| `scripts/` | Ignition times, comparison with the first runs, charts, STEP export |
+| `results/` | Values of the first runs, used to check new ones |
 
 ## Limits
 
